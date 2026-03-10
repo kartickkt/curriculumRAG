@@ -15,11 +15,22 @@ class CurriculumRetriever:
 
         query_vec = embed_query(query)
 
-        concept_name = self.store.search(query_vec, k=1)[0]
+        scores, paths = self.store.search(query_vec, k=1)
+
+        path = paths[0]
+        score = scores[0][0]
+
+        print("FAISS returned:", path)
+        print("cosine similarity:", score)
+
+        # cosine similarity threshold
+        if score < 0.40:
+            print("No relevant concept found")
+            return None
 
         # return full concept object
         for c in self.curriculum["concepts"]:
-            if c["high_level_concept"] == concept_name:
+            if c["high_level_concept"] in path:
                 return c
 
         return None

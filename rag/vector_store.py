@@ -22,13 +22,21 @@ class ConceptVectorStore:
 
         self.concepts = [item["path"] for item in data]
 
+        # Normalize vectors for cosine similarity
+        faiss.normalize_L2(vectors)
+
         dim = vectors.shape[1]
 
-        self.index = faiss.IndexFlatL2(dim)
+        # Inner product index (used for cosine similarity)
+        self.index = faiss.IndexFlatIP(dim)
+
         self.index.add(vectors)
 
     def search(self, query_vector, k=1):
 
-        distances, indices = self.index.search(query_vector, k)
+        # Normalize query vector for cosine similarity
+        faiss.normalize_L2(query_vector)
 
-        return [self.concepts[i] for i in indices[0]]
+        scores, indices = self.index.search(query_vector, k)
+
+        return scores, [self.concepts[i] for i in indices[0]]

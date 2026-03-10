@@ -1,4 +1,38 @@
-venv/
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# virtual environments
+venv/
 .env
+
+# logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# build
+dist/
+build/
+
+# IDE
+.vscode/
+
+# generated curriculum artifacts
+curriculum_compiler_outputs/
+
+# generated data
+data/
+
+# local databases
+*.db
+
+# embeddings if regenerated
+*.pkl
